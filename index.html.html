@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIVALS UNIVERSE: GACHA GOD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+           CSS VARIABLES & RESET
+           ═══════════════════════════════════════════════════════════════ */
+        :root {
+            --color-bg: #f5f7fa;
+            --color-surface: #ffffff;
+            --color-text: #1a1a2e;
+            --color-text-muted: #6b7280;
+            
+            --color-primary: #3b82f6;
+            --color-secondary: #8b5cf6;
+            --color-accent: #ec4899;
+            
+            --color-common: #94a3b8;
+            --color-rare: #22c55e;
+            --color-epic: #a855f7;
+            --color-legendary: #f59e0b;
+            --color-contraband: #ef4444;
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            
+            --font-display: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           ANIMATED BACKGROUND
+           ═══════════════════════════════════════════════════════════════ */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            top: 10%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            top: 50%;
+            right: 10%;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ec4899, #f59e0b);
+            animation-delay: 5s;
+        }
+        
+        .shape-3 {
+            bottom: 10%;
+            left: 40%;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           MAIN LAYOUT
+           ═══════════════════════════════════════════════════════════════ */
+        .game-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .game-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .game-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           CARD SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        .card {
+            background: var(--color-surface);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--color-text);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           RESOURCE DISPLAY
+           ═══════════════════════════════════════════════════════════════ */
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .resource-card {
+            background: linear-gradient(135deg, var(--res-color-1), var(--res-color-2));
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, -30px); }
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .resource-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .resource-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .resource-gain {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           BUTTON SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        .btn {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .btn:active {
+            transform: scale(0.97);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), #2563eb);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, var(--color-secondary), #7c3aed);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-premium:hover {
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .btn-glitch {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); }
+            50% { box-shadow: 0 6px 30px rgba(239, 68, 68, 0.6); }
+        }
+        
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           CRATE OPENING MODAL
+           ═══════════════════════════════════════════════════════════════ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .crate-reel-container {
+            width: 90%;
+            max-width: 1200px;
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .crate-reel {
+            display: flex;
+            gap: 20px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.1s linear;
+        }
+        
+        .crate-item {
+            flex-shrink: 0;
+            width: 220px;
+            height: 320px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .crate-item.selected {
+            transform: scale(1.25);
+            box-shadow: 0 0 60px var(--item-color), 0 0 120px var(--item-color);
+            border-color: var(--item-color);
+            z-index: 10;
+        }
+        
+        .character-icon {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--item-color), transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px var(--item-color);
+            position: relative;
+        }
+        
+        .character-icon::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--item-color), transparent);
+            opacity: 0.3;
+            filter: blur(10px);
+        }
+        
+        .character-name {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .character-rarity {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--item-color);
+            letter-spacing: 1px;
+        }
+        
+        .reel-indicator {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            pointer-events: none;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .skip-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           INVENTORY GRID
+           ═══════════════════════════════════════════════════════════════ */
+        .inventory-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .inventory-grid::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .inventory-grid::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+        }
+        
+        .inventory-grid::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 5px;
+        }
+        
+        .character-card {
+            background: var(--color-surface);
+            border: 3px solid var(--rarity-color);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px var(--rarity-color);
+        }
+        
+        .card-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rarity-color), transparent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 15px;
+            box-shadow: 0 0 20px var(--rarity-color);
+        }
+        
+        .card-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+        }
+        
+        .card-level {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .card-income {
+            font-size: 1rem;
+            color: #22c55e;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .card-count {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, var(--color-accent), #db2777);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           SHOP LAYOUT
+           ═══════════════════════════════════════════════════════════════ */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .shop-item {
+            background: var(--color-surface);
+            border: 2px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .shop-item:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        
+        .shop-item-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .shop-item-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            margin-bottom: 16px;
+            min-height: 45px;
+            line-height: 1.5;
+        }
+        
+        .shop-item-cost {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 12px;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           FLOATING NUMBERS
+           ═══════════════════════════════════════════════════════════════ */
+        .floating-number {
+            position: fixed;
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #22c55e;
+            pointer-events: none;
+            z-index: 9999;
+            text-shadow: 0 2px 10px rgba(34, 197, 94, 0.5);
+            animation: floatUp 1.5s ease-out forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) scale(1.3);
+            }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           PARTICLE SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 50%;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           TABS SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: var(--color-surface);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .tab:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, var(--color-primary), #2563eb);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           NOTIFICATIONS
+           ═══════════════════════════════════════════════════════════════ */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            max-width: 380px;
+            background: var(--color-surface);
+            border-left: 4px solid var(--color-primary);
+            border-radius: 12px;
+            padding: 20px;
+            z-index: 10000;
+            box-shadow: var(--shadow-lg);
+            animation: slideInRight 0.5s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .notification-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .notification-message {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.5;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           STATS PANEL
+           ═══════════════════════════════════════════════════════════════ */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           PROGRESS BAR
+           ═══════════════════════════════════════════════════════════════ */
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           RESPONSIVE DESIGN
+           ═══════════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2.5rem;
+            }
+            
+            .resources {
+                grid-template-columns: 1fr;
+            }
+            
+            .crate-reel-container {
+                height: 350px;
+            }
+            
+            .crate-item {
+                width: 180px;
+                height: 260px;
+            }
+            
+            .inventory-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           SCREEN SHAKE
+           ═══════════════════════════════════════════════════════════════ */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-8px, -8px); }
+            20% { transform: translate(8px, 8px); }
+            30% { transform: translate(-8px, 8px); }
+            40% { transform: translate(8px, -8px); }
+            50% { transform: translate(-8px, -8px); }
+            60% { transform: translate(8px, 8px); }
+            70% { transform: translate(-8px, 8px); }
+            80% { transform: translate(8px, -8px); }
+            90% { transform: translate(-8px, -8px); }
+        }
+        
+        .shake {
+            animation: screenShake 0.5s ease-in-out;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           DAILY REWARD
+           ═══════════════════════════════════════════════════════════════ */
+        .daily-reward {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(251, 191, 36, 0.4);
+        }
+        
+        .daily-reward h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .daily-timer {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+    </style>
+</head>
+<body>
+    <!-- ═══════════════════════════════════════════════════════════════
+         ANIMATED BACKGROUND
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="animated-bg">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+    </div>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         MAIN GAME CONTAINER
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="game-container">
+        <!-- HEADER -->
+        <div class="game-header">
+            <h1 class="game-title">RIVALS UNIVERSE</h1>
+            <div class="game-subtitle">Gacha God</div>
+        </div>
+        
+        <!-- RESOURCES DISPLAY -->
+        <div class="resources">
+            <div class="resource-card" style="--res-color-1: #3b82f6; --res-color-2: #2563eb;">
+                <div class="resource-icon">💰</div>
+                <div class="resource-label">Coins</div>
+                <div class="resource-value" id="money-display">0</div>
+                <div class="resource-gain" id="money-per-sec">+0/sec</div>
+            </div>
+            <div class="resource-card" style="--res-color-1: #8b5cf6; --res-color-2: #7c3aed;">
+                <div class="resource-icon">💎</div>
+                <div class="resource-label">Gems</div>
+                <div class="resource-value" id="crystals-display">0</div>
+            </div>
+            <div class="resource-card" style="--res-color-1: #ec4899; --res-color-2: #db2777;">
+                <div class="resource-icon">✨</div>
+                <div class="resource-label">Shards</div>
+                <div class="resource-value" id="shards-display">0</div>
+            </div>
+            <div class="resource-card" style="--res-color-1: #f59e0b; --res-color-2: #d97706;">
+                <div class="resource-icon">⭐</div>
+                <div class="resource-label">Prestige</div>
+                <div class="resource-value" id="pp-display">0</div>
+            </div>
+        </div>
+        
+        <!-- TAB NAVIGATION -->
+        <div class="tabs">
+            <div class="tab active" data-tab="crates">🎁 Crates</div>
+            <div class="tab" data-tab="inventory">📦 Collection</div>
+            <div class="tab" data-tab="shop">🏪 Shop</div>
+            <div class="tab" data-tab="rebirth">⭐ Prestige</div>
+            <div class="tab" data-tab="stats">📊 Stats</div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             TAB: CRATES
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-content active" id="tab-crates">
+            <!-- Daily Reward -->
+            <div class="daily-reward" id="daily-reward">
+                <h3>🎁 Daily Reward</h3>
+                <button class="btn btn-primary" id="claim-daily" style="margin-top: 10px;">
+                    Claim 500 Coins + 10 Gems!
+                </button>
+                <div class="daily-timer" id="daily-timer" style="margin-top: 10px; display: none;">
+                    Next reward in: <span id="timer-value">--:--:--</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title">🎁 Open Crates</h2>
+                <div class="btn-grid">
+                    <button class="btn btn-primary" id="open-basic-1">
+                        Basic Crate
+                        <div style="font-size: 0.85rem; margin-top: 5px; opacity: 0.9;">💰 1,000</div>
+                    </button>
+                    <button class="btn btn-primary" id="open-basic-10">
+                        10x Basic
+                        <div style="font-size: 0.85rem; margin-top: 5px; opacity: 0.9;">💰 9,000</div>
+                    </button>
+                    <button class="btn btn-premium" id="open-premium-1">
+                        Premium Crate
+                        <div style="font-size: 0.85rem; margin-top: 5px; opacity: 0.9;">💎 50</div>
+                    </button>
+                    <button class="btn btn-premium" id="open-premium-10">
+                        10x Premium
+                        <div style="font-size: 0.85rem; margin-top: 5px; opacity: 0.9;">💎 450</div>
+                    </button>
+                    <button class="btn btn-glitch" id="open-glitch-1">
+                        Glitch Crate
+                        <div style="font-size: 0.85rem; margin-top: 5px; opacity: 0.9;">💰 1,000,000</div>
+                    </button>
+                </div>
+                
+                <!-- Pity System Display -->
+                <div style="margin-top: 25px; padding: 20px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1)); border-radius: 12px;">
+                    <div style="font-weight: 700; margin-bottom: 15px; font-size: 1.1rem;">🎯 Pity System Progress</div>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Basic Crate</span>
+                            <span><span id="pity-basic">0</span>/51</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pity-basic-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Premium Crate</span>
+                            <span><span id="pity-premium">0</span>/51</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pity-premium-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Glitch Crate</span>
+                            <span><span id="pity-glitch">0</span>/51</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="pity-glitch-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             TAB: INVENTORY
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-inventory">
+            <div class="card">
+                <h2 class="card-title">📦 Your Collection</h2>
+                <div class="inventory-controls">
+                    <button class="btn btn-primary" id="sort-rarity" style="padding: 10px 20px;">Sort: Rarity</button>
+                    <button class="btn btn-primary" id="sort-level" style="padding: 10px 20px;">Sort: Level</button>
+                    <button class="btn btn-primary" id="sort-newest" style="padding: 10px 20px;">Sort: Newest</button>
+                </div>
+                <div class="inventory-grid" id="inventory-grid">
+                    <!-- Characters will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             TAB: SHOP
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-shop">
+            <div class="card">
+                <h2 class="card-title">🏪 Permanent Upgrades</h2>
+                <div class="shop-grid" id="shop-grid">
+                    <!-- Shop items will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             TAB: REBIRTH
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-rebirth">
+            <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1)); border: 2px solid var(--color-secondary);">
+                <h2 class="card-title">⭐ Prestige Portal</h2>
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <p style="font-size: 1.15rem; margin-bottom: 15px; color: var(--color-text-muted);">
+                        Reset your progress to gain Prestige Points for permanent bonuses!
+                    </p>
+                    <div style="font-family: var(--font-display); font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(--color-secondary), var(--color-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 20px 0;">
+                        <span id="rebirth-reward">0</span> PP
+                    </div>
+                    <p style="font-size: 0.95rem; color: var(--color-text-muted);">
+                        Requires: 💰 10 Quadrillion
+                    </p>
+                </div>
+                <button class="btn btn-premium" id="rebirth-btn" style="width: 100%; padding: 20px; font-size: 1.3rem;">
+                    ⭐ PRESTIGE NOW ⭐
+                </button>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
+                <h2 class="card-title">💎 Prestige Shop</h2>
+                <div class="shop-grid" id="prestige-shop-grid">
+                    <!-- Prestige shop items will be rendered here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════════
+             TAB: STATS
+             ═══════════════════════════════════════════════════════════════ -->
+        <div class="tab-content" id="tab-stats">
+            <div class="card">
+                <h2 class="card-title">📊 Statistics</h2>
+                <div class="stats-grid" id="stats-grid">
+                    <!-- Stats will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ═══════════════════════════════════════════════════════════════
+         CRATE OPENING MODAL
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="crate-modal">
+        <div class="crate-reel-container">
+            <div class="reel-indicator"></div>
+            <div class="crate-reel" id="crate-reel">
+                <!-- Crate items will be rendered here -->
+            </div>
+            <button class="btn btn-primary skip-btn" id="skip-animation">⏭️ SKIP</button>
+        </div>
+    </div>
+    
+    <script>
+        /* ═══════════════════════════════════════════════════════════════
+           GAME STATE & CONFIGURATION
+           ═══════════════════════════════════════════════════════════════ */
+        
+        const RARITIES = {
+            COMMON: { name: 'Common', color: '#94a3b8', weight: 60, icon: '⚪' },
+            RARE: { name: 'Rare', color: '#22c55e', weight: 30, icon: '🟢' },
+            EPIC: { name: 'Epic', color: '#a855f7', weight: 8, icon: '🟣' },
+            LEGENDARY: { name: 'Legendary', color: '#f59e0b', weight: 1.9, icon: '🟡' },
+            CONTRABAND: { name: 'CONTRABAND', color: '#ef4444', weight: 0.1, icon: '🔴' }
+        };
+        
+        const CHARACTER_NAMES = [
+            'Shadow Knight', 'Dragon Slayer', 'Mystic Sage', 'Thunder God',
+            'Frost Queen', 'Flame Lord', 'Wind Dancer', 'Earth Titan',
+            'Storm Caller', 'Moon Guardian', 'Sun Warrior', 'Star Archer',
+            'Void Walker', 'Light Bearer', 'Dark Reaper', 'Soul Weaver',
+            'Time Keeper', 'Space Bender', 'Dream Catcher', 'Fate Spinner',
+            'Blood Hunter', 'Spirit Shaman', 'Crystal Mage', 'Iron Sentinel',
+            'Golden Emperor', 'Silver Assassin', 'Bronze Defender', 'Jade Monk',
+            'Ruby Enchanter', 'Sapphire Sorcerer', 'Emerald Druid', 'Diamond King',
+            'Phoenix Rider', 'Griffin Master', 'Unicorn Tamer', 'Kraken Lord',
+            'Basilisk Hunter', 'Chimera Slayer', 'Hydra Warrior', 'Cerberus Guardian'
+        ];
+        
+        let gameState = {
+            money: 500, // Start with some money
+            crystals: 10, // Start with some gems
+            shards: 0,
+            prestigePoints: 0,
+            inventory: [],
+            shopUpgrades: {},
+            prestigeUpgrades: {},
+            stats: {
+                totalCratesOpened: 0,
+                totalMoney: 500,
+                rebirths: 0,
+                charactersUnlocked: 0
+            },
+            pityCounters: {
+                basic: 0,
+                premium: 0,
+                glitch: 0
+            },
+            lastSave: Date.now(),
+            lastDailyReward: 0,
+            sortMode: 'newest'
+        };
+        
+        const SHOP_ITEMS = [
+            {
+                id: 'cps_multi',
+                name: 'Income Multiplier',
+                desc: 'Multiply passive coin generation from characters',
+                baseCost: 50000,
+                costMult: 3,
+                maxLevel: 30,
+                effect: (level) => 1 + (level * 0.5)
+            },
+            {
+                id: 'crate_discount',
+                name: 'Crate Efficiency',
+                desc: 'Reduce all crate costs',
+                baseCost: 100000,
+                costMult: 5,
+                maxLevel: 10,
+                effect: (level) => 0.9 ** level
+            },
+            {
+                id: 'shard_bonus',
+                name: 'Shard Multiplier',
+                desc: 'Gain more shards from duplicate characters',
+                baseCost: 25000,
+                costMult: 2.5,
+                maxLevel: 20,
+                effect: (level) => 1 + (level * 0.25)
+            },
+            {
+                id: 'offline_time',
+                name: 'Offline Duration',
+                desc: 'Increase offline earning capacity',
+                baseCost: 500000,
+                costMult: 10,
+                maxLevel: 5,
+                effect: (level) => 1 + level
+            },
+            {
+                id: 'daily_bonus',
+                name: 'Daily Reward Boost',
+                desc: 'Increase daily reward amounts',
+                baseCost: 150000,
+                costMult: 4,
+                maxLevel: 15,
+                effect: (level) => 1 + (level * 0.5)
+            }
+        ];
+        
+        const PRESTIGE_ITEMS = [
+            {
+                id: 'pp_cps',
+                name: 'Prestige Production',
+                desc: 'Each Prestige Point increases income by 10%',
+                cost: 1,
+                maxLevel: 999
+            },
+            {
+                id: 'pp_rare_boost',
+                name: 'Rare Drop Boost',
+                desc: 'Significantly increase Rare+ drop rates',
+                cost: 5,
+                maxLevel: 10
+            },
+            {
+                id: 'pp_auto_shard',
+                name: 'Passive Shards',
+                desc: 'Automatically gain shards over time',
+                cost: 10,
+                maxLevel: 5
+            },
+            {
+                id: 'pp_start_money',
+                name: 'Starting Capital',
+                desc: 'Begin each prestige with more coins',
+                cost: 3,
+                maxLevel: 20
+            }
+        ];
+        
+        /* ═══════════════════════════════════════════════════════════════
+           NUMBER FORMATTING
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function formatNumber(num) {
+            if (num < 1000) return Math.floor(num).toLocaleString();
+            
+            const suffixes = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc', 'Und', 'Duod'];
+            const tier = Math.floor(Math.log10(Math.abs(num)) / 3);
+            
+            if (tier >= suffixes.length) {
+                return num.toExponential(2);
+            }
+            
+            const suffix = suffixes[tier];
+            const scale = Math.pow(10, tier * 3);
+            const scaled = num / scale;
+            
+            return scaled.toFixed(2) + suffix;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           CHARACTER SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function generateCharacter(forceRarity = null) {
+            const rarity = forceRarity || rollRarity('basic');
+            const rarityData = RARITIES[rarity];
+            
+            const basePower = {
+                COMMON: 1,
+                RARE: 10,
+                EPIC: 100,
+                LEGENDARY: 1000,
+                CONTRABAND: 10000
+            }[rarity];
+            
+            return {
+                id: Date.now() + Math.random(),
+                name: CHARACTER_NAMES[Math.floor(Math.random() * CHARACTER_NAMES.length)],
+                rarity: rarity,
+                level: 1,
+                basePower: basePower,
+                count: 1
+            };
+        }
+        
+        function rollRarity(crateType) {
+            // Apply pity system
+            if (crateType === 'basic' && gameState.pityCounters.basic >= 50) {
+                gameState.pityCounters.basic = 0;
+                return 'LEGENDARY';
+            }
+            if (crateType === 'premium' && gameState.pityCounters.premium >= 50) {
+                gameState.pityCounters.premium = 0;
+                return 'LEGENDARY';
+            }
+            if (crateType === 'glitch' && gameState.pityCounters.glitch >= 50) {
+                gameState.pityCounters.glitch = 0;
+                return 'CONTRABAND';
+            }
+            
+            // Adjust weights based on crate type
+            let weights = { ...RARITIES };
+            
+            if (crateType === 'premium') {
+                weights.COMMON.weight = 0;
+                weights.RARE.weight = 50;
+                weights.EPIC.weight = 35;
+                weights.LEGENDARY.weight = 14;
+                weights.CONTRABAND.weight = 1;
+            } else if (crateType === 'glitch') {
+                weights.COMMON.weight = 0;
+                weights.RARE.weight = 60;
+                weights.EPIC.weight = 30;
+                weights.LEGENDARY.weight = 8;
+                weights.CONTRABAND.weight = 2;
+            }
+            
+            // Apply prestige boosts
+            const ppBoost = (gameState.prestigeUpgrades.pp_rare_boost || 0) * 0.1;
+            if (ppBoost > 0) {
+                weights.RARE.weight *= (1 + ppBoost);
+                weights.EPIC.weight *= (1 + ppBoost);
+                weights.LEGENDARY.weight *= (1 + ppBoost);
+                weights.CONTRABAND.weight *= (1 + ppBoost);
+            }
+            
+            const totalWeight = Object.values(weights).reduce((sum, r) => sum + r.weight, 0);
+            let random = Math.random() * totalWeight;
+            
+            for (const [key, data] of Object.entries(weights)) {
+                random -= data.weight;
+                if (random <= 0) {
+                    // Increment pity if not legendary
+                    if (key !== 'LEGENDARY' && key !== 'CONTRABAND') {
+                        gameState.pityCounters[crateType]++;
+                    } else {
+                        gameState.pityCounters[crateType] = 0;
+                    }
+                    return key;
+                }
+            }
+            
+            return 'COMMON';
+        }
+        
+        function addCharacterToInventory(character) {
+            const existing = gameState.inventory.find(c => 
+                c.name === character.name && c.rarity === character.rarity
+            );
+            
+            if (existing) {
+                existing.count++;
+                // Convert to shards
+                const shardValue = {
+                    COMMON: 1,
+                    RARE: 5,
+                    EPIC: 25,
+                    LEGENDARY: 100,
+                    CONTRABAND: 500
+                }[character.rarity];
+                
+                const shardBonus = getShopUpgradeEffect('shard_bonus');
+                gameState.shards += Math.floor(shardValue * shardBonus);
+            } else {
+                gameState.inventory.push(character);
+                gameState.stats.charactersUnlocked++;
+            }
+        }
+        
+        function getCharacterIncome(character) {
+            const levelMult = Math.pow(1.15, character.level - 1);
+            const baseCPS = character.basePower * levelMult;
+            const shopMult = getShopUpgradeEffect('cps_multi');
+            const ppMult = 1 + ((gameState.prestigeUpgrades.pp_cps || 0) * 0.1 * gameState.prestigePoints);
+            
+            return baseCPS * shopMult * ppMult;
+        }
+        
+        function getTotalCPS() {
+            return gameState.inventory.reduce((sum, char) => {
+                return sum + (getCharacterIncome(char) * char.count);
+            }, 0);
+        }
+        
+        function levelUpCharacter(character) {
+            const cost = Math.floor(1000 * Math.pow(1.5, character.level));
+            const shardCost = Math.floor(10 * Math.pow(1.3, character.level));
+            
+            if (gameState.money >= cost && gameState.shards >= shardCost) {
+                gameState.money -= cost;
+                gameState.shards -= shardCost;
+                character.level++;
+                updateUI();
+                showNotification('Level Up!', `${character.name} is now level ${character.level}`);
+            }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           SHOP SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function getShopUpgradeLevel(id) {
+            return gameState.shopUpgrades[id] || 0;
+        }
+        
+        function getShopUpgradeEffect(id) {
+            const item = SHOP_ITEMS.find(i => i.id === id);
+            if (!item) return 1;
+            const level = getShopUpgradeLevel(id);
+            return item.effect(level);
+        }
+        
+        function getShopUpgradeCost(id) {
+            const item = SHOP_ITEMS.find(i => i.id === id);
+            if (!item) return Infinity;
+            const level = getShopUpgradeLevel(id);
+            return Math.floor(item.baseCost * Math.pow(item.costMult, level));
+        }
+        
+        function buyShopUpgrade(id) {
+            const item = SHOP_ITEMS.find(i => i.id === id);
+            const level = getShopUpgradeLevel(id);
+            
+            if (level >= item.maxLevel) return;
+            
+            const cost = getShopUpgradeCost(id);
+            
+            if (gameState.money >= cost) {
+                gameState.money -= cost;
+                gameState.shopUpgrades[id] = level + 1;
+                updateUI();
+                showNotification('Upgrade Purchased!', item.name);
+            }
+        }
+        
+        function buyPrestigeUpgrade(id) {
+            const item = PRESTIGE_ITEMS.find(i => i.id === id);
+            const level = gameState.prestigeUpgrades[id] || 0;
+            
+            if (level >= item.maxLevel) return;
+            
+            const cost = item.cost;
+            
+            if (gameState.prestigePoints >= cost) {
+                gameState.prestigePoints -= cost;
+                gameState.prestigeUpgrades[id] = level + 1;
+                updateUI();
+                showNotification('Prestige Upgrade!', item.name);
+            }
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           CRATE OPENING SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function openCrate(crateType, count = 1) {
+            const costs = {
+                basic: { type: 'money', amount: 1000 },
+                premium: { type: 'crystals', amount: 50 },
+                glitch: { type: 'money', amount: 1000000 }
+            };
+            
+            const crateCost = costs[crateType];
+            const discount = getShopUpgradeEffect('crate_discount');
+            const totalCost = Math.floor(crateCost.amount * discount * count * 0.9); // 10% bulk discount
+            
+            // Check if can afford
+            if (crateCost.type === 'money' && gameState.money < totalCost) {
+                showNotification('Not Enough Coins!', `You need ${formatNumber(totalCost)} coins`);
+                return;
+            }
+            if (crateCost.type === 'crystals' && gameState.crystals < totalCost) {
+                showNotification('Not Enough Gems!', `You need ${formatNumber(totalCost)} gems`);
+                return;
+            }
+            
+            // Deduct cost
+            if (crateCost.type === 'money') {
+                gameState.money -= totalCost;
+            } else {
+                gameState.crystals -= totalCost;
+            }
+            
+            // Generate characters
+            const results = [];
+            for (let i = 0; i < count; i++) {
+                const char = generateCharacter();
+                results.push(char);
+                addCharacterToInventory(char);
+            }
+            
+            gameState.stats.totalCratesOpened += count;
+            
+            // Show opening animation
+            showCrateAnimation(results, crateType);
+            updateUI();
+        }
+        
+        let isAnimating = false;
+        let animationSpeed = 20;
+        let currentReelPosition = 0;
+        let targetPosition = 0;
+        let reelItems = [];
+        let selectedIndex = 0;
+        
+        function showCrateAnimation(results, crateType) {
+            if (isAnimating) return;
+            isAnimating = true;
+            
+            const modal = document.getElementById('crate-modal');
+            const reel = document.getElementById('crate-reel');
+            
+            modal.classList.add('active');
+            
+            // Generate reel with 40 items total
+            reelItems = [];
+            const padding = 20;
+            
+            for (let i = 0; i < padding; i++) {
+                reelItems.push(generateCharacter());
+            }
+            
+            // Insert actual results in the middle
+            selectedIndex = padding + Math.floor(results.length / 2);
+            reelItems.push(...results);
+            
+            for (let i = 0; i < padding; i++) {
+                reelItems.push(generateCharacter());
+            }
+            
+            // Render reel
+            reel.innerHTML = '';
+            reelItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'crate-item';
+                div.style.setProperty('--item-color', RARITIES[item.rarity].color);
+                
+                div.innerHTML = `
+                    <div class="character-icon">${RARITIES[item.rarity].icon}</div>
+                    <div class="character-name">${item.name}</div>
+                    <div class="character-rarity">${RARITIES[item.rarity].name}</div>
+                `;
+                
+                reel.appendChild(div);
+            });
+            
+            // Start animation
+            currentReelPosition = 0;
+            targetPosition = selectedIndex * 240; // 220px width + 20px gap
+            animationSpeed = 25;
+            
+            animateReel();
+        }
+        
+        function animateReel() {
+            if (!isAnimating) return;
+            
+            const reel = document.getElementById('crate-reel');
+            const items = reel.querySelectorAll('.crate-item');
+            
+            // Move reel
+            currentReelPosition += animationSpeed;
+            
+            // Slow down as we approach target
+            const distance = targetPosition - currentReelPosition;
+            if (distance < 800) {
+                animationSpeed *= 0.96;
+            }
+            
+            if (animationSpeed < 0.1 || currentReelPosition >= targetPosition) {
+                currentReelPosition = targetPosition;
+                animationSpeed = 0;
+                
+                // Highlight selected item
+                items.forEach((item, index) => {
+                    if (index === selectedIndex) {
+                        item.classList.add('selected');
+                        
+                        // Screen shake for legendary+
+                        const char = reelItems[index];
+                        if (char.rarity === 'LEGENDARY' || char.rarity === 'CONTRABAND') {
+                            document.body.classList.add('shake');
+                            setTimeout(() => document.body.classList.remove('shake'), 500);
+                        }
+                        
+                        // Create particles
+                        createParticles(char.rarity);
+                    }
+                });
+                
+                // Auto-close after delay
+                setTimeout(() => {
+                    closeCrateAnimation();
+                }, 2500);
+                
+                return;
+            }
+            
+            reel.style.transform = `translateX(-${currentReelPosition}px)`;
+            
+            requestAnimationFrame(animateReel);
+        }
+        
+        function closeCrateAnimation() {
+            const modal = document.getElementById('crate-modal');
+            modal.classList.remove('active');
+            isAnimating = false;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           VISUAL EFFECTS
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function createParticles(rarity) {
+            const color = RARITIES[rarity].color;
+            const count = rarity === 'CONTRABAND' ? 60 : rarity === 'LEGENDARY' ? 40 : 20;
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = window.innerWidth / 2 + 'px';
+                    particle.style.top = window.innerHeight / 2 + 'px';
+                    particle.style.width = (Math.random() * 12 + 6) + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.background = color;
+                    particle.style.boxShadow = `0 0 15px ${color}`;
+                    
+                    document.body.appendChild(particle);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 600 + 300;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    
+                    let x = window.innerWidth / 2;
+                    let y = window.innerHeight / 2;
+                    let opacity = 1;
+                    
+                    const animate = () => {
+                        x += vx * 0.016;
+                        y += vy * 0.016;
+                        opacity -= 0.015;
+                        
+                        particle.style.left = x + 'px';
+                        particle.style.top = y + 'px';
+                        particle.style.opacity = opacity;
+                        
+                        if (opacity > 0) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            particle.remove();
+                        }
+                    };
+                    
+                    animate();
+                }, i * 8);
+            }
+        }
+        
+        function showFloatingNumber(value, x, y) {
+            const div = document.createElement('div');
+            div.className = 'floating-number';
+            div.textContent = '+' + formatNumber(value);
+            div.style.left = x + 'px';
+            div.style.top = y + 'px';
+            
+            document.body.appendChild(div);
+            
+            setTimeout(() => div.remove(), 1500);
+        }
+        
+        function showNotification(title, message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.innerHTML = `
+                <div class="notification-title">${title}</div>
+                <div class="notification-message">${message}</div>
+            `;
+            
+            document.body.appendChild(notif);
+            
+            setTimeout(() => {
+                notif.style.animation = 'slideInRight 0.5s ease reverse';
+                setTimeout(() => notif.remove(), 500);
+            }, 3500);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           DAILY REWARD SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function checkDailyReward() {
+            const now = Date.now();
+            const timeSinceLastReward = now - gameState.lastDailyReward;
+            const dayInMs = 24 * 60 * 60 * 1000;
+            
+            if (timeSinceLastReward >= dayInMs || gameState.lastDailyReward === 0) {
+                document.getElementById('claim-daily').style.display = 'block';
+                document.getElementById('daily-timer').style.display = 'none';
+            } else {
+                document.getElementById('claim-daily').style.display = 'none';
+                document.getElementById('daily-timer').style.display = 'block';
+                updateDailyTimer();
+            }
+        }
+        
+        function claimDailyReward() {
+            const bonus = getShopUpgradeEffect('daily_bonus');
+            const coins = Math.floor(500 * bonus);
+            const gems = Math.floor(10 * bonus);
+            
+            gameState.money += coins;
+            gameState.crystals += gems;
+            gameState.lastDailyReward = Date.now();
+            
+            showNotification('Daily Reward Claimed!', `+${coins} Coins, +${gems} Gems`);
+            checkDailyReward();
+            updateUI();
+        }
+        
+        function updateDailyTimer() {
+            const now = Date.now();
+            const timeSinceLastReward = now - gameState.lastDailyReward;
+            const dayInMs = 24 * 60 * 60 * 1000;
+            const timeRemaining = dayInMs - timeSinceLastReward;
+            
+            if (timeRemaining <= 0) {
+                checkDailyReward();
+                return;
+            }
+            
+            const hours = Math.floor(timeRemaining / (60 * 60 * 1000));
+            const minutes = Math.floor((timeRemaining % (60 * 60 * 1000)) / (60 * 1000));
+            const seconds = Math.floor((timeRemaining % (60 * 1000)) / 1000);
+            
+            document.getElementById('timer-value').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           REBIRTH SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function calculateRebirthReward() {
+            const moneyLog = Math.log10(gameState.money + 1);
+            const threshold = 16; // $10 Quadrillion = 10^16
+            
+            if (moneyLog < threshold) return 0;
+            
+            return Math.floor((moneyLog - threshold + 1) * 10);
+        }
+        
+        function performRebirth() {
+            const reward = calculateRebirthReward();
+            
+            if (reward <= 0) {
+                showNotification('Cannot Prestige', 'Need 10 Quadrillion Coins!');
+                return;
+            }
+            
+            if (!confirm(`Prestige and gain ${reward} Prestige Points?\n\nThis will reset most progress!`)) {
+                return;
+            }
+            
+            gameState.prestigePoints += reward;
+            gameState.stats.rebirths++;
+            
+            // Reset
+            const startMoney = (gameState.prestigeUpgrades.pp_start_money || 0) * 10000 + 500;
+            gameState.money = startMoney;
+            gameState.inventory = [];
+            gameState.pityCounters = { basic: 0, premium: 0, glitch: 0 };
+            
+            // Keep shop upgrades, prestige upgrades, and crystals
+            
+            updateUI();
+            showNotification('PRESTIGE COMPLETE!', `Gained ${reward} Prestige Points!`);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           UI UPDATES
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function updateUI() {
+            // Resources
+            document.getElementById('money-display').textContent = formatNumber(gameState.money);
+            document.getElementById('crystals-display').textContent = formatNumber(gameState.crystals);
+            document.getElementById('shards-display').textContent = formatNumber(gameState.shards);
+            document.getElementById('pp-display').textContent = formatNumber(gameState.prestigePoints);
+            
+            const cps = getTotalCPS();
+            document.getElementById('money-per-sec').textContent = '+' + formatNumber(cps) + '/sec';
+            
+            // Pity counters
+            document.getElementById('pity-basic').textContent = gameState.pityCounters.basic;
+            document.getElementById('pity-premium').textContent = gameState.pityCounters.premium;
+            document.getElementById('pity-glitch').textContent = gameState.pityCounters.glitch;
+            
+            // Pity progress bars
+            document.getElementById('pity-basic-bar').style.width = (gameState.pityCounters.basic / 51 * 100) + '%';
+            document.getElementById('pity-premium-bar').style.width = (gameState.pityCounters.premium / 51 * 100) + '%';
+            document.getElementById('pity-glitch-bar').style.width = (gameState.pityCounters.glitch / 51 * 100) + '%';
+            
+            // Rebirth reward
+            document.getElementById('rebirth-reward').textContent = calculateRebirthReward();
+            
+            // Update inventory
+            updateInventory();
+            
+            // Update shop
+            updateShop();
+            
+            // Update stats
+            updateStats();
+        }
+        
+        function updateInventory() {
+            const grid = document.getElementById('inventory-grid');
+            
+            let sorted = [...gameState.inventory];
+            
+            if (gameState.sortMode === 'rarity') {
+                const rarityOrder = ['CONTRABAND', 'LEGENDARY', 'EPIC', 'RARE', 'COMMON'];
+                sorted.sort((a, b) => rarityOrder.indexOf(a.rarity) - rarityOrder.indexOf(b.rarity));
+            } else if (gameState.sortMode === 'level') {
+                sorted.sort((a, b) => b.level - a.level);
+            }
+            
+            grid.innerHTML = '';
+            
+            sorted.forEach(char => {
+                const div = document.createElement('div');
+                div.className = 'character-card';
+                div.style.setProperty('--rarity-color', RARITIES[char.rarity].color);
+                div.style.position = 'relative';
+                
+                const income = getCharacterIncome(char);
+                const levelCost = Math.floor(1000 * Math.pow(1.5, char.level));
+                const shardCost = Math.floor(10 * Math.pow(1.3, char.level));
+                
+                div.innerHTML = `
+                    <div class="card-count">x${char.count}</div>
+                    <div class="card-icon">${RARITIES[char.rarity].icon}</div>
+                    <div class="card-name">${char.name}</div>
+                    <div class="card-level">Level ${char.level}</div>
+                    <div class="card-income">💰 ${formatNumber(income * char.count)}/s</div>
+                    <button class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 0.85rem;">
+                        Level Up
+                        <div style="font-size: 0.75rem; margin-top: 3px; opacity: 0.9;">
+                            💰 ${formatNumber(levelCost)} | ✨ ${shardCost}
+                        </div>
+                    </button>
+                `;
+                
+                div.querySelector('button').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    levelUpCharacter(char);
+                });
+                
+                grid.appendChild(div);
+            });
+            
+            if (sorted.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--color-text-muted); grid-column: 1/-1; padding: 40px;">No characters yet. Open some crates!</p>';
+            }
+        }
+        
+        function updateShop() {
+            const grid = document.getElementById('shop-grid');
+            grid.innerHTML = '';
+            
+            SHOP_ITEMS.forEach(item => {
+                const level = getShopUpgradeLevel(item.id);
+                const cost = getShopUpgradeCost(item.id);
+                const effect = getShopUpgradeEffect(item.id);
+                const canAfford = gameState.money >= cost;
+                const maxed = level >= item.maxLevel;
+                
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                
+                div.innerHTML = `
+                    <div class="shop-item-title">${item.name}</div>
+                    <div class="shop-item-desc">${item.desc}<br><small style="color: var(--color-primary);">Current: ${effect.toFixed(2)}x</small></div>
+                    <div class="shop-item-cost">💰 ${formatNumber(cost)}</div>
+                    <div style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 12px;">
+                        Level: ${level}/${item.maxLevel}
+                    </div>
+                    <button class="btn btn-primary ${!canAfford || maxed ? 'btn-disabled' : ''}" style="width: 100%;">
+                        ${maxed ? '✓ MAX LEVEL' : 'PURCHASE'}
+                    </button>
+                `;
+                
+                if (!maxed) {
+                    div.querySelector('button').addEventListener('click', () => buyShopUpgrade(item.id));
+                }
+                
+                grid.appendChild(div);
+            });
+            
+            // Prestige shop
+            const prestigeGrid = document.getElementById('prestige-shop-grid');
+            prestigeGrid.innerHTML = '';
+            
+            PRESTIGE_ITEMS.forEach(item => {
+                const level = gameState.prestigeUpgrades[item.id] || 0;
+                const canAfford = gameState.prestigePoints >= item.cost;
+                const maxed = level >= item.maxLevel;
+                
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                
+                div.innerHTML = `
+                    <div class="shop-item-title">${item.name}</div>
+                    <div class="shop-item-desc">${item.desc}</div>
+                    <div class="shop-item-cost">⭐ ${item.cost} PP</div>
+                    <div style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 12px;">
+                        Level: ${level}/${item.maxLevel}
+                    </div>
+                    <button class="btn btn-premium ${!canAfford || maxed ? 'btn-disabled' : ''}" style="width: 100%;">
+                        ${maxed ? '✓ MAX LEVEL' : 'PURCHASE'}
+                    </button>
+                `;
+                
+                if (!maxed) {
+                    div.querySelector('button').addEventListener('click', () => buyPrestigeUpgrade(item.id));
+                }
+                
+                prestigeGrid.appendChild(div);
+            });
+        }
+        
+        function updateStats() {
+            const grid = document.getElementById('stats-grid');
+            
+            const stats = {
+                'Total Coins Earned': '💰 ' + formatNumber(gameState.stats.totalMoney),
+                'Crates Opened': '🎁 ' + formatNumber(gameState.stats.totalCratesOpened),
+                'Characters Unlocked': '📦 ' + gameState.stats.charactersUnlocked,
+                'Prestiges': '⭐ ' + gameState.stats.rebirths,
+                'Current Income': '💰 ' + formatNumber(getTotalCPS()) + '/sec',
+                'Prestige Points': '⭐ ' + gameState.prestigePoints,
+                'Total Characters': '📦 ' + gameState.inventory.reduce((sum, c) => sum + c.count, 0),
+                'Highest Rarity': '🏆 ' + getHighestRarity()
+            };
+            
+            grid.innerHTML = '';
+            
+            for (const [label, value] of Object.entries(stats)) {
+                const div = document.createElement('div');
+                div.className = 'stat-item';
+                div.innerHTML = `
+                    <div class="stat-label">${label}</div>
+                    <div class="stat-value">${value}</div>
+                `;
+                grid.appendChild(div);
+            }
+        }
+        
+        function getHighestRarity() {
+            if (gameState.inventory.length === 0) return 'None';
+            
+            const rarities = ['CONTRABAND', 'LEGENDARY', 'EPIC', 'RARE', 'COMMON'];
+            for (const rarity of rarities) {
+                if (gameState.inventory.some(c => c.rarity === rarity)) {
+                    return RARITIES[rarity].name;
+                }
+            }
+            return 'Common';
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           GAME LOOP
+           ═══════════════════════════════════════════════════════════════ */
+        
+        let lastUpdate = Date.now();
+        
+        function gameLoop() {
+            const now = Date.now();
+            const delta = (now - lastUpdate) / 1000;
+            lastUpdate = now;
+            
+            // Passive income from characters
+            const cps = getTotalCPS();
+            const earned = cps * delta;
+            gameState.money += earned;
+            gameState.stats.totalMoney += earned;
+            
+            // Passive shards from prestige
+            const shardGen = (gameState.prestigeUpgrades.pp_auto_shard || 0) * 0.1;
+            if (shardGen > 0) {
+                gameState.shards += shardGen * delta;
+            }
+            
+            // Passive crystals (very small amount)
+            gameState.crystals += 0.01 * delta;
+            
+            updateUI();
+            
+            // Update daily timer if shown
+            if (document.getElementById('daily-timer').style.display !== 'none') {
+                updateDailyTimer();
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+        
+        /* ═══════════════════════════════════════════════════════════════
+           SAVE/LOAD SYSTEM
+           ═══════════════════════════════════════════════════════════════ */
+        
+        function saveGame() {
+            gameState.lastSave = Date.now();
+            localStorage.setItem('rivalUniverseSave_v2', JSON.stringify(gameState));
+        }
+        
+        function loadGame() {
+            const saved = localStorage.getItem('rivalUniverseSave_v2');
+            if (saved) {
+                try {
+                    const loaded = JSON.parse(saved);
+                    gameState = { ...gameState, ...loaded };
+                    
+                    // Calculate offline progress
+                    const offlineTime = (Date.now() - gameState.lastSave) / 1000;
+                    const maxOffline = 86400 * (getShopUpgradeEffect('offline_time') || 1); // 24h base
+                    const actualOffline = Math.min(offlineTime, maxOffline);
+                    
+                    const cps = getTotalCPS();
+                    const offlineEarnings = cps * actualOffline;
+                    
+                    if (offlineEarnings > 0) {
+                        gameState.money += offlineEarnings;
+                        gameState.stats.totalMoney += offlineEarnings;
+                        
+                        showNotification(
+                            'Welcome Back!',
+                            `You earned ${formatNumber(offlineEarnings)} coins while offline!`
+                        );
+                    }
+                } catch (e) {
+                    console.error('Failed to load save:', e);
+                }
+            }
+        }
+        
+        function resetGame() {
+            if (confirm('Are you sure you want to reset ALL progress?')) {
+                localStorage.removeItem('rivalUniverseSave_v2');
+                location.reload();
+            }
+        }
+        
+        // Auto-save every 30 seconds
+        setInterval(saveGame, 30000);
+        
+        // Check daily reward every minute
+        setInterval(checkDailyReward, 60000);
+        
+        /* ═══════════════════════════════════════════════════════════════
+           EVENT LISTENERS
+           ═══════════════════════════════════════════════════════════════ */
+        
+        // Crate opening buttons
+        document.getElementById('open-basic-1').addEventListener('click', () => openCrate('basic', 1));
+        document.getElementById('open-basic-10').addEventListener('click', () => openCrate('basic', 10));
+        document.getElementById('open-premium-1').addEventListener('click', () => openCrate('premium', 1));
+        document.getElementById('open-premium-10').addEventListener('click', () => openCrate('premium', 10));
+        document.getElementById('open-glitch-1').addEventListener('click', () => openCrate('glitch', 1));
+        
+        // Daily reward
+        document.getElementById('claim-daily').addEventListener('click', claimDailyReward);
+        
+        // Skip animation
+        document.getElementById('skip-animation').addEventListener('click', () => {
+            animationSpeed = 1000;
+        });
+        
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                const targetId = 'tab-' + tab.dataset.tab;
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Inventory sorting
+        document.getElementById('sort-rarity').addEventListener('click', () => {
+            gameState.sortMode = 'rarity';
+            updateUI();
+        });
+        document.getElementById('sort-level').addEventListener('click', () => {
+            gameState.sortMode = 'level';
+            updateUI();
+        });
+        document.getElementById('sort-newest').addEventListener('click', () => {
+            gameState.sortMode = 'newest';
+            updateUI();
+        });
+        
+        // Rebirth
+        document.getElementById('rebirth-btn').addEventListener('click', performRebirth);
+        
+        /* ═══════════════════════════════════════════════════════════════
+           INITIALIZATION
+           ═══════════════════════════════════════════════════════════════ */
+        
+        window.addEventListener('load', () => {
+            loadGame();
+            checkDailyReward();
+            updateUI();
+            gameLoop();
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification('Welcome to RIVALS UNIVERSE!', 'Open crates to collect powerful characters!');
+            }, 500);
+        });
+        
+        // Save before unload
+        window.addEventListener('beforeunload', saveGame);
+        
+        // Dev console (hidden - press Ctrl+Shift+D)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+                const action = prompt('DEV CONSOLE\n1: Add 1M Coins\n2: Add 1000 Gems\n3: Add 1000 Shards\n4: Reset Save');
+                
+                if (action === '1') gameState.money += 1000000;
+                if (action === '2') gameState.crystals += 1000;
+                if (action === '3') gameState.shards += 1000;
+                if (action === '4') resetGame();
+                
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>
